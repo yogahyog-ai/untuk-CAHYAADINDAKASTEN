@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Untuk Kamu CAHYA ADINDA KASTEN...</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 400px;
+      padding: 20px;
+    }
+
+    img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid crimson;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      color: crimson;
+    }
+
+    #text {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: crimson;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: darkred;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <img src="dinda.jpeg">
+  <h2>Untuk CAHYA ADINDA KASTEN...</h2>
+
+  <div id="text"></div>
+
+  <button onclick="mulai()">klik jika kamu mau dengar aku...</button>
+</div>
+
+<audio id="music" loop>
+  <source src="JanganPaksaRindu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const pesan = [
+  "Beta sadar...",
+  "Maaf ya beta selama ini kurang peka par pane...",
+  "beta baru sadar itu bisa bekeng pane ngerasa nggak diperhatiin yah...",
+  "beta bakal coba lebih ngerti dan lebih peduli ke depannya...",
+  "",
+  "Mungkin ada banyak momen di mana pane butuh dimengerti,...",
+  "beta malah biasa aja atau bahkan nggak sadar sama sekali....",
+  "Dan itu pasti bekeng pane ngerasa sendirian yah...",
+  "padahal seharusnya beta jadi orang yang paling ngerti pane...",
+  "",
+  "beta minta maaf bukan cuma karena beta salah, tapi karena beta tahu beta pung sikap itu bisa nyakitin pane pelan-pelan...",
+  "pane tra pernah minta banyak, cuma pengen dimengerti… dan beta gagal di situ....",
+  "dan lebih menghargai hal-hal kecil tentang pane. Bukan cuma janji,...",
+  "tapi beta Yoga Halim mau buktiin lewat sikap...",
+  "",
+  "beta cuma ingin pane tau...",
+  "beta benar-benar menyasal...",
+  "",
+  "beta Yoga Halim minta maaf...",
+  "dari hati terdalamku...",
+  "maafkan beta ya, Cahya Adinda Kasten..."
+];
+
+let i = 0;
+
+function mulai() {
+  document.getElementById("music").play();
+  tampilkan();
+}
+
+function tampilkan() {
+  if (i < pesan.length) {
+    let kata = pesan[i].split(" ");
+    let j = 0;
+    let el = document.getElementById("text");
+    el.innerHTML = "";
+
+    let interval = setInterval(() => {
+      if (j < kata.length) {
+        el.innerHTML += kata[j] + " ";
+        j++;
+      } else {
+        clearInterval(interval);
+        i++;
+        setTimeout(tampilkan, 2500);
+      }
+    }, 500);
+  }
+}
+</script>
+
+</body>
+</html>
